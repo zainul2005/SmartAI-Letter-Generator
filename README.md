@@ -148,7 +148,7 @@ The application is deployed using Render.
 
 ## 👨‍💻 Developer
 
-**Zainul**
+**Syed Zainul Abdin**
 
 GitHub: https://github.com/zainul2005
 
