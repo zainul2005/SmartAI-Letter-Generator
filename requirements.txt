@@ -1,4 +1,4 @@
 Flask
+gunicorn
 google-genai
 python-dotenv
-reportlab
