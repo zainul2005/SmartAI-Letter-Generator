@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Letter Generator AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">SmartLetter <span>AI</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#generator">Generate Letter</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <h1>Write Better Letters with <span>AI</span></h1>
+        <p>Generate professional, formal and informal letters in seconds.</p>
+        <a href="#generator" class="main-btn">Generate Your Letter</a>
+    </section>
+
+    <section class="generator" id="generator">
+        <h2>AI Letter Generator</h2>
+        <p class="subtitle">Enter your details to create your letter.</p>
+
+        <form id="letterForm">
+
+            <label>Letter Category</label>
+            <select id="category" required>
+                <option value="Leave Letter">Leave Letter</option>
+                <option value="Request Letter">Request Letter</option>
+                <option value="Resignation Letter">Resignation Letter</option>
+                <option value="Complaint Letter">Complaint Letter</option>
+                <option value="Formal Letter">Formal Letter</option>
+                <option value="Informal Letter">Informal Letter</option>
+                <option value="Apology Letter">Apology Letter</option>
+                <option value="Thank You Letter">Thank You Letter</option>
+                <option value="Job Application Letter">Job Application Letter</option>
+            </select>
+
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label>Recipient</label>
+            <input type="text" id="recipient"
+                   placeholder="Example: The Principal" required>
+
+            <label>Reason / Details</label>
+            <textarea id="reason" rows="4"
+                placeholder="Explain why you need this letter..." required></textarea>
+
+            <div id="durationField">
+                <label for="duration">Duration (Optional)</label>
+                <input type="text" id="duration"
+                       placeholder="Example: 2 days">
+            </div>
+
+            <div id="leaveFields" hidden>
+                <label for="leaveDays">Number of leave days</label>
+                <input type="number" id="leaveDays" min="1" max="365" value="1">
+
+                <div id="singleLeaveDateField">
+                    <label for="leaveDate">Leave date</label>
+                    <input type="date" id="leaveDate">
+                </div>
+
+                <div id="leaveDateRangeFields" hidden>
+                    <label for="leaveStartDate">Start date</label>
+                    <input type="date" id="leaveStartDate">
+
+                    <label for="leaveEndDate">End date</label>
+                    <input type="date" id="leaveEndDate">
+                </div>
+            </div>
+
+            <label>Writing Tone</label>
+            <select id="tone">
+                <option>Formal</option>
+                <option>Informal</option>
+                <option>Professional</option>
+                <option>Friendly</option>
+            </select>
+
+            <label>Language</label>
+            <select id="language">
+                <option>English</option>
+                <option>Telugu</option>
+                <option>Hindi</option>
+            </select>
+
+            <button type="submit" id="generateBtn">
+                Generate Letter with AI
+            </button>
+        </form>
+
+        <div id="loading" hidden>Generating your letter...</div>
+
+        <section id="resultSection" hidden>
+            <h2>Your Generated Letter</h2>
+            <textarea id="letterOutput" rows="16"></textarea>
+
+            <div class="actions">
+                <button type="button" id="copyBtn">Copy Letter</button>
+                <button type="button" id="downloadBtn">Download TXT</button>
+            </div>
+        </section>
+
+        <p id="errorMessage" class="error"></p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Smart Letter Generator AI | Powered by AI</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
